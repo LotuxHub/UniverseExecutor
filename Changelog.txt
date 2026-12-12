@@ -1,5 +1,6 @@
 # UI
 
+[-] Removed System Login
 [+] Module auto-update modal shown on startup when GitHub has a newer version
 [+] Circular badge next to the logo that reopens the update modal
 [+] New installer with automatic update check (check → download → install)
