@@ -1,1 +1,21 @@
+# UI
 
+[+] Module auto-update modal shown on startup when GitHub has a newer version
+[+] Circular badge next to the logo that reopens the update modal
+[+] New installer with automatic update check (check → download → install)
+[+] "Download New Version" replaces the files in `Bin\` and restarts the app
+[>] Update announcements are now generated from `ModuleVersion.txt`, `Statistic.txt` and `Changelog.txt`
+[>] Release packaging automated — `Update.zip` is built from a single script
+
+# Module
+
+[+] `string.dump` — full support (Luraph compatible)
+[+] `debug.getlocal` / `debug.setlocal`
+[+] `debug.gethook` / `debug.sethook`
+[+] `debug.getmetatable` / `debug.setmetatable`
+[>] Module versioning standardized to SemVer — local `ModuleVersion.txt` now matches GitHub
+[>] Test suite: 99% UNC | 98% debUNC | 100% sUNC | 100% Myriad | 100% Vulnerabilities
+
+# Injector
+
+[>] No changes in this version
