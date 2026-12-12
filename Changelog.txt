@@ -13,6 +13,7 @@
 [+] `debug.getlocal` / `debug.setlocal`
 [+] `debug.gethook` / `debug.sethook`
 [+] `debug.getmetatable` / `debug.setmetatable`
+[+] Luarmor supported — protected scripts load correctly
 [>] Module versioning standardized to SemVer — local `ModuleVersion.txt` now matches GitHub
 [>] Test suite: 99% UNC | 98% debUNC | 100% sUNC | 100% Myriad | 100% Vulnerabilities
 
