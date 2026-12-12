@@ -1,22 +1,15 @@
 # UI
 
-[-] Removed System Login
-[+] Module auto-update modal shown on startup when GitHub has a newer version
-[+] Circular badge next to the logo that reopens the update modal
-[+] New installer with automatic update check (check → download → install)
-[+] "Download New Version" replaces the files in `Bin\` and restarts the app
-[>] Update announcements are now generated from `ModuleVersion.txt`, `Statistic.txt` and `Changelog.txt`
-[>] Release packaging automated — `Update.zip` is built from a single script
+[>] No changes in this version
 
 # Module
 
-[+] `string.dump` — full support (Luraph compatible)
-[+] `debug.getlocal` / `debug.setlocal`
-[+] `debug.gethook` / `debug.sethook`
-[+] `debug.getmetatable` / `debug.setmetatable`
-[+] Luarmor supported — protected scripts load correctly
-[>] Module versioning standardized to SemVer — local `ModuleVersion.txt` now matches GitHub
-[>] Test suite: 99% UNC | 98% debUNC | 100% sUNC | 100% Myriad | 100% Vulnerabilities
+[+] Execution queue and yield resumes now run under a time budget — large script batches no longer freeze the game for seconds
+[+] HTTP now follows redirects (3xx), so `HttpGet` through short URLs returns the real payload
+[>] Hidden GUI filter is reset on teleport — stale parent-chain walks no longer slow down every property read in the next game
+[>] RakNet discovery and packet checks use direct SEH probes instead of `VirtualQuery` — join hitch cut from ~400-600 ms to a few ms
+[>] Per-send debug output removed and the packet scratch buffer is reused
+[>] Hook bookkeeping cleaned up on game change (index trampolines and namecall yield records)
 
 # Injector
 
