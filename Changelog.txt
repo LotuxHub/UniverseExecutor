@@ -1,11 +1,25 @@
 # UI
 
-[>] No changes in this version
+[+] Anti-AFK panel in Settings — enable/disable, mode (Virtual RightAlt, Virtual Jump, OS F13, OS Mouse Jiggle) and interval slider (10-600 s)
+[>] No other changes in this version
 
 # Module
 
+[+] `compareinstances` implemented/registered (required by debUNC/UNC tests)
+[+] Anti-AFK API for scripts — `setantiafk()` / `antiafk()`, `getantiafk()`, `setantiafkmode()`, `setantiafkinterval()`; an autofarm can toggle it without touching the UI
 [+] Execution queue and yield resumes now run under a time budget — large script batches no longer freeze the game for seconds
 [+] HTTP now follows redirects (3xx), so `HttpGet` through short URLs returns the real payload
+[-] `string.dump` no longer exposed on the global `string` table — Roblox never shipped it, and MoonSec V3 (sUNC `loadstring[simple]`) uses its presence as a probe that broke the payload's state machine. Suite now passes 86/86 (100%)
+[!] Fixed race on hook bookkeeping — `hookfunction`/`restorefunction`/`debug.info`/`isfunctionhooked` read the hook map while another script mutated it; could crash the client
+[!] Fixed race on `setscriptable`/`isscriptable` and callback-value overrides — the teleport reset cleared them mid-read; could crash the client
+[!] Fixed race on RenderStep bindings — bind/unbind from parallel scripts vs. game change could invalidate the list mid-iteration
+[>] Yields no longer spawn a thread each — `task.wait`, `HttpGet`, `readfile` and friends now share a small grow-on-demand worker pool instead of a per-yield thread storm (less memory churn, no spawn spikes)
+[>] `mousescroll` no longer stalls the game thread for 90 ms per wheel notch — the foreground hand-back moved to a worker
+[>] Input injection reuses a cached Roblox window handle instead of walking every top-level window on each key/click/scroll
+[>] RakNet packet log is a ring buffer — recording a packet no longer reshuffles the whole log, and per-tick debug output is gone from the hot path
+[>] Clipboard read is bounded by the clipboard block size — a malformed CF_TEXT block can no longer read past its buffer
+[>] RakNet receive scan, executor capability sync and instance parent walks are SEH-guarded — bad game memory skips the operation instead of crashing
+[>] Teleport watcher polls every 50 ms instead of 10 ms (same detection, a fifth of the wakeups)
 [>] Hidden GUI filter is reset on teleport — stale parent-chain walks no longer slow down every property read in the next game
 [>] RakNet discovery and packet checks use direct SEH probes instead of `VirtualQuery` — join hitch cut from ~400-600 ms to a few ms
 [>] Per-send debug output removed and the packet scratch buffer is reused
