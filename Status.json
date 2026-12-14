@@ -1,0 +1,16 @@
+{
+  "status": {
+    "updated":      { "emoji": "🟢", "label": "Updated" },
+    "updating":     { "emoji": "🟡", "label": "Updating" },
+    "down":         { "emoji": "🔴", "label": "Down" },
+    "in_development": { "emoji": "🔵", "label": "In Development" },
+    "beta_tester":  { "emoji": "🟣", "label": "Beta Tester" }
+  },
+  "module": "updated",
+  "external": "in_development",
+  "blockers": {
+    "in_development": "It will not be possible to download.",
+    "down": "This product is permanently offline; it will not be possible to download it.",
+    "beta_tester": "This product is only available to beta testers; join the Discord server and try to apply."
+  }
+}
