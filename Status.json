@@ -6,8 +6,8 @@
     "in_development": { "emoji": "🔵", "label": "In Development" },
     "beta_tester":  { "emoji": "🟣", "label": "Beta Tester" }
   },
-  "module": "updating",
-  "external": "in_development",
+  "module": "down",
+  "external": "down",
   "blockers": {
     "in_development": "It will not be possible to download.",
     "down": "This product is permanently offline; it will not be possible to download it.",
