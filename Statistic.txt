@@ -4,5 +4,3 @@
 100% sUNC
 100% Myriad
 100% Vulnerabilities
-
-- External
