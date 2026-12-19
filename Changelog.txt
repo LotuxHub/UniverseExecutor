@@ -1,22 +1,28 @@
 # UI
 
 [+] Add System Manenger Accounts
+[+] Add Roblox Website Accounts
+[>] Fixed sugestion script joined game
 [+] Add Multi-Instance launchs
 [+] Add Chat AI
  - OpenRouter(recomend(API free) stable)
  - Germini(slow)
  - Groq (bad)
-[+] Button Select Injection
- - Mode Internal
- - Mode External(in developer)
+[-] Removed External
+[+] Add Streaming Mode
+[+] Add Backups
+[>] Fixed execute
 
 # Module
 
-[>] Updated for latest verion Roblox (version-dd5930ab197f4590)
+[>] Updated for latest verion Roblox (version-c1f9d027352b4852)
 [+] Add Multi-instance
 [>] Improved UI Internal
-[>] Fixed getcallbackvalue
+[>] Fixed Websocket.connect
+[>] Improved Anti-APIsploit
+[+] Add Notification to connect
+[>] Fixed Auto-Execute
 
-# Injector
+# Emulator
 
-[>] Updated for latest version Roblox (version-dd5930ab197f4590)
+[>] Updated for latest version Roblox (version-c1f9d027352b4852)
