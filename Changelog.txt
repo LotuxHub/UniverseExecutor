@@ -27,7 +27,11 @@
 [>] Module now uses the app's Workspace/AutoExecute/Scripts folders
 [>] Version bumped to 1.1.0
 [>] Performance optimizations
-[!] Fixed emulator attach compatibility 
+[!] Fixed emulator attach compatibility
+[>] saveinstance: removed blocking remote game-name lookup (prevents timeout) + more reliable decompile error handling
+[>] hookmetamethod: reduced hook callstack artifact for Lua metamethod hooks (old/original path no longer wrapped in an extra C trampoline)
+[>] decompile: proper failure detection for error responses (including HTTP 200 error bodies)
+[>] Decompiler: verified at latest release (v2.7) and bundled in Bin
 
 ### Emulator
 [>] Updated for latest Roblox version (version-c1f9d027352b4852)
