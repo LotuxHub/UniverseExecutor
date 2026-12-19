@@ -1,28 +1,33 @@
-# UI
+## Universe — Changelog
 
-[+] Add System Manenger Accounts
-[+] Add Roblox Website Accounts
-[>] Fixed sugestion script joined game
-[+] Add Multi-Instance launchs
-[+] Add Chat AI
- - OpenRouter(recomend(API free) stable)
- - Germini(slow)
- - Groq (bad)
+### UI
+[+] Added System Manager Accounts
+[+] Added Roblox Website Accounts
+[>] Fixed script suggestion on game join
+[+] Added Multi-Instance launches
+[+] Added AI Chat
+  - OpenRouter (recommended, free API, stable)
+  - Gemini (slow)
+  - Groq (bad)
 [-] Removed External
-[+] Add Streaming Mode
-[+] Add Backups
-[>] Fixed execute
+[+] Added Streaming Mode
+[+] Added Backups
+[>] Fixed Execute
+[>] Fixed emulator/module updater: fallback to direct release download when GitHub API is rate-limited (403)
+[!] Fixed "Module token not found" 
 
-# Module
-
-[>] Updated for latest verion Roblox (version-c1f9d027352b4852)
-[+] Add Multi-instance
-[>] Improved UI Internal
+### Module
+[>] Updated for latest Roblox version (version-c1f9d027352b4852)
+[+] Added Multi-instance
+[>] Improved Internal UI
 [>] Fixed Websocket.connect
-[>] Improved Anti-APIsploit
-[+] Add Notification to connect
+[>] Improved Anti-API exploit
+[+] Added connect notification
 [>] Fixed Auto-Execute
+[>] Module now uses the app's Workspace/AutoExecute/Scripts folders
+[>] Version bumped to 1.1.0
+[>] Performance optimizations
+[!] Fixed emulator attach compatibility 
 
-# Emulator
-
-[>] Updated for latest version Roblox (version-c1f9d027352b4852)
+### Emulator
+[>] Updated for latest Roblox version (version-c1f9d027352b4852)
