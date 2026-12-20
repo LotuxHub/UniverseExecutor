@@ -16,18 +16,20 @@
 [>] Fixed emulator/module updater: fallback to direct release download when GitHub API is rate-limited (403)
 [!] Fixed "Module token not found" 
 
-### Module
+## Module
 [>] Updated for latest Roblox version (version-c1f9d027352b4852)
 [+] Added Multi-instance
 [>] Improved Internal UI
-[>] Fixed Websocket.connect
+[!] Fixed Websocket.connect
 [>] Improved Anti-API exploit
 [+] Added connect notification
-[>] Fixed Auto-Execute
+[!] Fixed Auto-Execute
 [>] Module now uses the app's Workspace/AutoExecute/Scripts folders
+[!] Fixed module using wrong Workspace/AutoExecute/Scripts folders in emulator mode (reads `%LOCALAPPDATA%\UniverseFolders\PatchFolders.json` / `PatchFolder.json` from the UI)
 [>] Version bumped to 1.1.0
 [>] Performance optimizations
 [!] Fixed emulator attach compatibility
+[!] Fixed module token resolution (`%LOCALAPPDATA%\Universe\port.token` with Orion fallback)
 [>] saveinstance: removed blocking remote game-name lookup (prevents timeout) + more reliable decompile error handling
 [>] hookmetamethod: reduced hook callstack artifact for Lua metamethod hooks (old/original path no longer wrapped in an extra C trampoline)
 [>] decompile: proper failure detection for error responses (including HTTP 200 error bodies)
