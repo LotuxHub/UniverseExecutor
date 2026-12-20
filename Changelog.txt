@@ -3,3 +3,4 @@
 ### Bootstrap
 
 [!] Fixed Update.zip not found
+[!] Fixed discordrpc.dll (again) sorry
