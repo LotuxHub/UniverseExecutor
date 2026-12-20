@@ -3,7 +3,7 @@
 ### UI
 [+] Added System Manager Accounts
 [+] Added Roblox Website Accounts
-[>] Fixed script suggestion on game join
+[!] Fixed script suggestion on game join
 [+] Added Multi-Instance launches
 [+] Added AI Chat
   - OpenRouter (recommended, free API, stable)
@@ -12,8 +12,8 @@
 [-] Removed External
 [+] Added Streaming Mode
 [+] Added Backups
-[>] Fixed Execute
-[>] Fixed emulator/module updater: fallback to direct release download when GitHub API is rate-limited (403)
+[!] Fixed Execute
+[!] Fixed emulator/module updater: fallback to direct release download when GitHub API is rate-limited (403)
 [!] Fixed "Module token not found" 
 
 ## Module
