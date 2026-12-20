@@ -1,12 +1,5 @@
 ## Universe — Changelog
 
-## UI
-[>] Push for version 1.2.2
+### Bootstrap
 
-## Bootstrap
-
-[!] Fixed discordrpc.dll using by another process
-[!] Fixed decompiler.exe 
-[!] Fixed hidding emulator and emu.ini
-[!] Fixed Button Cancel 
-[+] Add Button Try again 
+[!] Fixed Update.zip not found
