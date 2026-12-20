@@ -4,6 +4,6 @@
 
 [!] Fixed discordrpc.dll using by another process
 [!] Fixed decompiler.exe 
-[!] Fixed install app but hidding emulator and emu.ini
+[!] Fixed hidding emulator and emu.ini
 [!] Fixed Button Cancel 
 [+] Add Button Try again 
