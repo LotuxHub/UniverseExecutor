@@ -1,6 +1,8 @@
 ## Universe — Changelog
 
-### Bootstrap
+### UI
 
-[!] Fixed Update.zip not found
-[!] Fixed discordrpc.dll (again) sorry
+[!] Fixed not get correct version supported module
+[!] Fixed show Module "Updating"
+[!] Fixed somes bugs version
+[+] Add MCP for AI
