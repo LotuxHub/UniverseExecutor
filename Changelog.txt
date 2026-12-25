@@ -1,18 +1,8 @@
 ## Universe — Changelog
 
-### UI 1.2.4
+### UI 1.2.5
 
-[!] Fixed not get correct version supported module
-[!] Fixed show Module "Updating"
-[!] Fixed somes bugs version
-[+] Add MCP for AI
+[>] Fixed supported Version Launch Roblox 
 
+## Module v1.1.2
 
-## Module v1.1.1
-[+] Added local MCP server (upstream v1.5.2 base + v1.5.4 adjustment), adapted for Universe (`src/core/mcp/mcp_server.*`, initialized in `entry.cpp`).
-[+] Added feature gates/markers: `McpEnabled` / `SetMcpEnabled` (`%APPDATA%\Universe\mcp.on`, disabled by default) and `FpsOverlayEnabled` / `SetFpsOverlayEnabled` (`%APPDATA%\Universe\fps-overlay.on`).
-[+] Hooks blocklist: added dangerous entries `OpenWindow`, `OpenWindowV2`, `MutateWindow`, `CloseWindow`, and `WebViewService`.
-[!] Hooks: `BindToRenderStep` / `UnbindFromRenderStep` tracking now registers in any state (including game scripts), while keeping executor wrappers.
-[!] Ported upstream hardening/fixes (v1.5.4/v1.5.5) to `closures/helpers/hook_engine.cpp` and `debug.cpp` (hook/namecall/debug/restore edge cases), preserving Universe identifiers (`Universe.ProtoProxy`, `__universe_orig_dbg_*`).
-[>] Updated `Universe.vcxproj` to include/build MCP files.
-[>] Bumped module version to `1.1.1`.
