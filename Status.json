@@ -8,6 +8,7 @@
   },
   "module": "updated",
   "emulator": "updated",
+  "injector": "updated",
   "blockers": {
     "in_development": "It will not be possible to download.",
     "down": "This product is permanently offline; it will not be possible to download it.",
