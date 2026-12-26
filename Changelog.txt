@@ -4,5 +4,12 @@
 
 [>] Fixed supported Version Launch Roblox 
 
-## Module v1.1.2
+### Module v1.1.2
 
+### Emulator
+
+[>] Update for latest version Roblox
+
+### Injector
+
+[>] Update for latest version Roblox
