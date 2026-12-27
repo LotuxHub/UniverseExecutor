@@ -3,13 +3,18 @@
 ### UI 1.2.5
 
 [>] Fixed supported Version Launch Roblox 
+[>] Fixed 
 
 ### Module v1.1.2
 
-### Emulator
+### Emulator 1.0.2
 
 [>] Update for latest version Roblox
 
-### Injector
+### Injector 1.4.1 - 1.4.2
 
+1.4.1:
 [>] Update for latest version Roblox
+
+1.4.2
+[>] Fixed injection 
