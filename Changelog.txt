@@ -16,6 +16,10 @@
 [!] Fixed Myriad crashs
 [+] Add new support for ThoroughTest 
 [>] Improved decompiler (Moved to integrade module)
+[>] Improved UI Internal
+[>] Improved Notify Internal
+[+] Add Toast Animation Module
+[>] Fixed not Get Profile User
 
 ### Emulator 1.0.2
 
