@@ -2,19 +2,29 @@
 
 ### UI 1.2.5
 
-[>] Fixed supported Version Launch Roblox 
-[>] Fixed 
+[!] Fixed supported Version Launch Roblox 
+[!] Fixed some bugs
+[+] Add Settings -> Tab Injection
+[+] Add Tab Injection -> Mode Injection(Injector.exe, Emulator)
+[+] Add Tab Injection -> Install Emulator,Injector,Module for Bin
+[+] Add Tab Injection -> Notify about unsupported version(toggle switch)
 
 ### Module v1.1.2
+
+[!] Update for latest version Roblox
+[!] Fixed Crashs save instance
+[!] Fixed Myriad crashs
+[+] Add new support for ThoroughTest 
+[>] Improved decompiler (Moved to integrade module)
 
 ### Emulator 1.0.2
 
 [>] Update for latest version Roblox
 
-### Injector 1.4.1 - 1.4.2
+### Injector 1.4.2 - 1.4.3
 
-1.4.1:
+1.4.2:
 [>] Update for latest version Roblox
 
-1.4.2
-[>] Fixed injection 
+1.4.3:
+[!] Fixed instable injection
