@@ -11,7 +11,7 @@
 
 ### Module v1.1.2
 
-[!] Update for latest version Roblox
+[>] Update for latest version Roblox
 [!] Fixed Crashs save instance
 [!] Fixed Myriad crashs
 [+] Add new support for ThoroughTest 
