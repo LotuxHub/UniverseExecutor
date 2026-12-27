@@ -2,7 +2,7 @@
 
 ### UI 1.2.5
 
-[!] Fixed supported Version Launch Roblox 
+[!] Fixed supported Version Launch Roblox
 [!] Fixed some bugs
 [+] Add Settings -> Tab Injection
 [+] Add Tab Injection -> Mode Injection(Injector.exe, Emulator)
@@ -14,12 +14,15 @@
 [>] Update for latest version Roblox
 [!] Fixed Crashs save instance
 [!] Fixed Myriad crashs
-[+] Add new support for ThoroughTest 
+[+] Add new support for ThoroughTest
 [>] Improved decompiler (Moved to integrade module)
 [>] Improved UI Internal
 [>] Improved Notify Internal
 [+] Add Toast Animation Module
 [>] Fixed not Get Profile User
+[+] Add Welcome splash with Universe logo
+[+] Add "Execution Ready" notification on game join
+[!] Fixed double focus-loss when toggle UI
 
 ### Emulator 1.0.2
 
