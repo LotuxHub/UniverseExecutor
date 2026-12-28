@@ -14,3 +14,4 @@
 - [>] Scheduler heartbeat throttled to 250ms (it took a global mutex and built a string on every frame)
 - [>] RakNet job lookup throttled to 500ms while the hook is off (it walked the whole DataModel job tree every frame)
 - [>] RakNet is off by default — rename `%APPDATA%\Universe\raknet.off` back to `raknet.on` to opt in
+- [#] Supported Blue X Hub (Blox Fruits) (HoHo hub currents crashs)
