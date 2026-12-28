@@ -1,3 +1,5 @@
+## Universe — Changelog
+
 ### UI 1.2.6
 
 - [!] Fixed background image leaving big black blocks on some tabs when the app opens with the image already selected
@@ -27,12 +29,17 @@
 - [+] Add Home cards + mini performance graph
 - [+] Add ScriptHub collections
 - [>] Changelogs on Home are rendered from the GitHub releases of each component
+- [+] Add drag & drop of `.lua` / `.luau` / `.txt` onto the editor — the file opens in a new tab (drop overlay included)
+- [+] Add **Open with Universe** to the Windows right-click menu of `.lua` / `.luau` files (Settings → **System**, on/off toggle, HKCU only — no admin rights)
+- [>] A script passed on the command line opens in the editor; if Universe is already running the file is handed to that window (`WM_COPYDATA`) instead of starting a second UI
+- [!] Fixed stale files left behind in the on-disk `ui\` folder shadowing the embedded ones (they are pruned at startup; a `developer_mode.txt` next to them keeps them untouched)
+- [!] Fixed Home being stuck on `Updating` for the module (`VersionSupportedModule.txt` pointed at an old client)
 
 ### Module v1.1.3
 
 - [>] Version guard compares the real client file version before the scheduler starts
 - [>] RakNet support is opt-in via `%APPDATA%\Universe\raknet.on`
-- [#] getscriptbytecode` intentionally left unchanged — sUNC sits at 96% (83/86)
+- [#] `getscriptbytecode` intentionally left unchanged — sUNC sits at 96% (83/86)
 - [!] Fixed Rejoin crash `0xC0000005`
 - [!] Fixed VCH crash handling: `ContinueHandler` now skips when `ContextRecord->Rip != ExceptionAddress`, and the origin is written from both handlers
 - [!] Fixed injection Mode 1 (< 3.5s) and Mode 2 (IAT race)
@@ -43,7 +50,7 @@
 - [!] Fixed the internal bridge losing its port: `IsLoopbackPortFree` is checked before every `bind_to_port` (6970 → 17264, 6971 → 8808 proven live)
 - [>] AutoExecute / Workspace folders are picked up regardless of where the module or the app lives
 - [>] Saveinstance time budget `8000ms` (data `3000ms`)
-- [+]  Splash progress bar (2.8s fill + 1.2s hold) — never waits on the real load
-- [+]  Execution Ready` toast when the environment is up
+- [+] `Splash` progress bar (2.8s fill + 1.2s hold) — never waits on the real load
+- [+] `Execution Ready` toast when the environment is up
 - [-] Removed the `Welcome to Universe` toast (the splash text stays)
 - [#] Internal UI never blocks Roblox input
