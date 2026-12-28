@@ -1,17 +1,13 @@
 ## Universe — Changelog
 
-### UI 1.2.7
+### UI 1.2.8
 
-- [>] Install buttons (Injector / Emulator / Module) now compare the local version `.txt` with the one in the GitHub repo before downloading
-- [>] Never blocks: a matching version still reinstalls (`... matches GitHub - reinstalling anyway.`), a different version reports `update: local X -> GitHub Y. Downloading...`
-- [>] After a successful install the app `.txt` stores the version published in the repo (`VersionInjector.txt`, `ModuleVersion.txt`, `EmulatorVersion.txt`)
-- [>] If the repo is unreachable the install falls back to the release tag, exactly as before
+- [+] The app now writes `%APPDATA%\Universe\workspace-root.txt` pointing at its own folder, so the Explorer and the module share one `Scripts` / `AutoExecute` / `Workspace`
+- [!] Fixed `saveinstance` / `writefile` output never showing up in the Explorer (it was landing in a second, separate `Workspace` tree)
+- [!] Fixed the `AutoExecute` folder shown in the Explorer not being the one the module watched
+- [>] Packager no longer ships user state: `ui_theme.cfg`, `avatar.cache`, `profile.cache`, `saveinstance.json`, `blocklist.json`, `toggle_key.txt`
 
-### Module v1.1.4
+### Module v1.1.5
 
-- [+] `G` is seeded as an alias of `_G` when the environment is built — hubs that configure with `G.AutoTranslate` / `G.SaveConfig` no longer die with `attempt to index nil` (both names are the same table, and `G = {}` still overrides it)
-- [!] Fixed the GC walks pushing onto the Lua stack without checking there is room (`getloadedmodules` and the instance scan) — games with a huge object count could write past `stack_last` and corrupt the memory after the stack
-- [>] Scheduler heartbeat throttled to 250ms (it took a global mutex and built a string on every frame)
-- [>] RakNet job lookup throttled to 500ms while the hook is off (it walked the whole DataModel job tree every frame)
-- [>] RakNet is off by default — rename `%APPDATA%\Universe\raknet.off` back to `raknet.on` to opt in
-- [#] Supported Blue X Hub (Blox Fruits) (HoHo hub currents crashs)
+- [+] The auto-exec folder is now `AutoExecute`, the exact folder the app creates (the old lowercase `autoexec` is still read when it is the one that exists, so an upgrade does not orphan scripts)
+- [+] Auto-exec scripts share the app's run-once guard (`_G.__UNIVERSE_AUTOEXEC`) — module and app now read one folder and a script still runs exactly once per join/teleport, with either runner as fallback
