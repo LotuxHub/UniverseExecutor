@@ -1,37 +1,49 @@
-## Universe — Changelog
+### UI 1.2.6
 
-### UI 1.2.5
+- [!] Fixed background image leaving big black blocks on some tabs when the app opens with the image already selected
+- [!] Fixed invisible button text while a background image is active (text colour was using a variable the theme blanks out)
+- [!] Fixed the top strip (logo, title, window buttons) never showing the background image
+- [>] Monaco editor now renders over the image (one translucent layer, no race with the loader)
+- [>] Background offset is now taken from the control tree instead of screen space (DPI-safe) and clamped inside the window
+- [>] Background is re-sent to every tab 0.9s and 2.6s after startup, so late-loading views are never left without it
+- [>] Accent colour family (`--universe-accent`, `-hover`, `-glow`, `-gradient`, `-soft`, `-tint`, `-line`) applied to all WebViews
+- [>] `custom.css` embedded in the assembly (still overridable from disk)
+- [-] Removed the accent colour picker (themes own the accent now)
+- [+] Add **Instances** tab: open Roblox instances with account photo, account name, PID, `Close Roblox` and selection toggle
+- [+] Add **Clients** panel to the editor tab (same selection, same behaviour)
+- [+] Add `A new instance (PID XXXX) was detected` / `Do you want it selected too?` modal with `Yes` / `No`
+- [+] Add Settings → **Default Tab**
+- [>] Only the first detected instance is auto-selected; later instances ask first
+- [>] Execute fans out to every selected PID (`Execute Erro 212, Not Pids selected` / `Not Attached` when nothing is selected)
+- [>] Attach shows `Attaching, 2/2 instances` → `Attached, 2/2 instances`
+- [>] Instance rows show the account photo and player name (avatar retried up to 3×)
+- [>] Console capture reaches every attached instance at the same time, tagged with the right PID
+- [!] Fixed `Not Attached` string (was being translated) and the attach error wording
+- [!] Fixed stale PIDs in the Terminal combo box — it now lists only injected + open PIDs and falls back to `Not Attached`
+- [!] Fixed a recycled PID being reported as injected (registration is checked against the process start time)
+- [!] Fixed the identity hook re-firing on every log line (keyed by `nonce|pid|userId|name`, latched only after the POST succeeds)
+- [!] Fixed log lines being attributed to the wrong client
+- [+] Add Activity tab (event timeline)
+- [+] Add Home cards + mini performance graph
+- [+] Add ScriptHub collections
+- [>] Changelogs on Home are rendered from the GitHub releases of each component
 
-[!] Fixed supported Version Launch Roblox
-[!] Fixed some bugs
-[+] Add Settings -> Tab Injection
-[+] Add Tab Injection -> Mode Injection(Injector.exe, Emulator)
-[+] Add Tab Injection -> Install Emulator,Injector,Module for Bin
-[+] Add Tab Injection -> Notify about unsupported version(toggle switch)
+### Module v1.1.3
 
-### Module v1.1.2
-
-[>] Update for latest version Roblox
-[!] Fixed Crashs save instance
-[!] Fixed Myriad crashs
-[+] Add new support for ThoroughTest
-[>] Improved decompiler (Moved to integrade module)
-[>] Improved UI Internal
-[>] Improved Notify Internal
-[+] Add Toast Animation Module
-[>] Fixed not Get Profile User
-[+] Add Welcome splash with Universe logo
-[+] Add "Execution Ready" notification on game join
-[!] Fixed double focus-loss when toggle UI
-
-### Emulator 1.0.2
-
-[>] Update for latest version Roblox
-
-### Injector 1.4.2 - 1.4.3
-
-1.4.2:
-[>] Update for latest version Roblox
-
-1.4.3:
-[!] Fixed instable injection
+- [>] Version guard compares the real client file version before the scheduler starts
+- [>] RakNet support is opt-in via `%APPDATA%\Universe\raknet.on`
+- [#] getscriptbytecode` intentionally left unchanged — sUNC sits at 96% (83/86)
+- [!] Fixed Rejoin crash `0xC0000005`
+- [!] Fixed VCH crash handling: `ContinueHandler` now skips when `ContextRecord->Rip != ExceptionAddress`, and the origin is written from both handlers
+- [!] Fixed injection Mode 1 (< 3.5s) and Mode 2 (IAT race)
+- [!] Fixed SmartBlock class gating
+- [!] Fixed LuauLoad patch failure being treated as fatal (now benign)
+- [!] Fixed entry audio crashing the host (audio start is now a no-op; splash visuals kept)
+- [>] C2712 fixed in the scheduler
+- [!] Fixed the internal bridge losing its port: `IsLoopbackPortFree` is checked before every `bind_to_port` (6970 → 17264, 6971 → 8808 proven live)
+- [>] AutoExecute / Workspace folders are picked up regardless of where the module or the app lives
+- [>] Saveinstance time budget `8000ms` (data `3000ms`)
+- [+]  Splash progress bar (2.8s fill + 1.2s hold) — never waits on the real load
+- [+]  Execution Ready` toast when the environment is up
+- [-] Removed the `Welcome to Universe` toast (the splash text stays)
+- [#] Internal UI never blocks Roblox input
