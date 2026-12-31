@@ -1,13 +1,40 @@
 ## Universe — Changelog
 
-### UI 1.2.8
+### UI 1.2.9
 
-- [+] The app now writes `%APPDATA%\Universe\workspace-root.txt` pointing at its own folder, so the Explorer and the module share one `Scripts` / `AutoExecute` / `Workspace`
-- [!] Fixed `saveinstance` / `writefile` output never showing up in the Explorer (it was landing in a second, separate `Workspace` tree)
-- [!] Fixed the `AutoExecute` folder shown in the Explorer not being the one the module watched
-- [>] Packager no longer ships user state: `ui_theme.cfg`, `avatar.cache`, `profile.cache`, `saveinstance.json`, `blocklist.json`, `toggle_key.txt`
+- [!] Fixed the window turning completely black after a background image was applied — the topbar and the Monaco editor are now transparent, so one image shows through the whole window
+- [!] Fixed Attach reporting a timeout on slow machines: the toast watchdog now waits 45 s, matching the injector budget, so a real error always surfaces instead of "Not Attached, Time out"
+- [+] Settings -> Windows -> "Background Images" picks one image from `%APPDATA%\Universe\backgrounds` and paints it across the entire window
+- [+] New "Instances" sidebar tab listing every open Roblox instance with account photo, account name, PID, a "Close Roblox" button and a selection toggle; Execute runs on all selected instances
+- [+] "Clients" panel in the editor tab with the same instance list, photo, name, PID and selection
+- [+] Only the first detected instance is auto-selected; every later one raises the modal "A new instance (PID XXXX) was detected" / "Do you want it selected too?" with Yes / No
+- [+] Instance rows show the player name and the avatar photo
+- [+] Combo box next to the "Terminal" button chooses which PID's console is shown and can be changed at any time; it lists only PIDs that are open and injected, and reads "Not Attached" when there are none
+- [+] Console capture reaches every selected instance at once
+- [+] Attach / Execute wording per spec: "Attaching,  2/2  instances" -> "Attached, 2/2 instances", "Injection Erro, Not Pids Selected", "Execute Erro 212, Not Pids selected", "Execute Erro 212, Not Attached"
+- [+] Drag & drop of `.lua` / `.luau` files onto the editor, plus an "open with" entry
+- [+] Activity tab
+- [+] Splash loading bar stages: Loading module, Loading TPHandler, Loading Data Model, Loading Offsets, Loading Functions, Loading Scripts, Universe Ready
+- [>] AutoExecute and Workspace are now a single folder tree rooted at the app's install dir; the pointer lives at `%APPDATA%\Universe\workspace-root.txt` and is rewritten on every explorer refresh, so it works no matter where the module or the app is installed
+- [>] The install button compares the local version file with the repo's raw file, never blocks the UI, always downloads, and writes the repo version back into the local file
+- [>] The changelog renderer recognises every marker ([+] [-] [!] [>] [#]) and no longer draws stray "-" lines
+- [-] Removed the "Welcome to Universe" module toast; the splash text stays
 
-### Module v1.1.5
+### Module v1.1.6
 
-- [+] The auto-exec folder is now `AutoExecute`, the exact folder the app creates (the old lowercase `autoexec` is still read when it is the one that exists, so an upgrade does not orphan scripts)
-- [+] Auto-exec scripts share the app's run-once guard (`_G.__UNIVERSE_AUTOEXEC`) — module and app now read one folder and a script still runs exactly once per join/teleport, with either runner as fallback
+- [!] Fixed a crash entering a place right after Attach: the `game:IsLoaded()` probe ran on the client's live Lua state before the client's Luau flags were copied, so our bundled Luau — which defaults `LuauSaltedInterningTable` to off — rehashed the client's string-intern table with the wrong layout and left a garbage bucket pointer behind; the flags are now synced before the first `lua_*` call
+- [!] Fixed the leave-game crash: errors raised from Roblox's own VM are now delivered through the client's `LuaD_Throw` instead of an uncaught `lua_exception`, which used to reach `std::terminate`
+- [>] The scheduler fast path no longer touches the job mutex, `VirtualQuery` or the RakNet probe on the hot path: the hybrid-scripts job is hoisted first, RakNet goes through a 500 ms cached poll and the remote-spy lock became a lock-free acquire
+- [>] The full-frame pin decays 3 s after the last user-script dispatch instead of sticking for the whole frame
+- [>] The teleport handler no longer restarts itself when a rejoin already brought it back up
+- [>] Two more upstream merge passes (#4 and #5) over `src/`, conflicts resolved by hand
+
+### Injector v1.4.5
+
+- [+] Every stage logs `[inj] <stage> ok value=... in X ms (queue, iter, readfail, last_err)` and every failure logs `FAIL <why> at t+N ms -- unmapping`, so a bad attach is diagnosable from the log alone
+- [>] Remote calls now use a separate plain-RW result cell, so a client that restricts the RWX code page can no longer make `ReadProcessMemory` fail forever
+- [>] Per-stage time budgets: entry 25 s, helper calls 10 s, with the watchdog raised to 42 s so it always outlives the UI
+- [>] The completion-handle lookup is cached per PID instead of re-enumerating every handle on each remote call
+- [>] Attach floor clamped to 35-45 s so the injector always outlives the UI watchdog
+- [>] Fixed the `tp_direct` block being freed even when `NtSetIoCompletion` failed
+- [#] `VersionInjector.txt` 1.4.5
