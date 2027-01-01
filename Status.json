@@ -9,6 +9,9 @@
   "module": "updated",
   "emulator": "updated",
   "injector": "updated",
+  "android": "updated",
+  "ios": "in_development",
+  "external": "in_development",
   "blockers": {
     "in_development": "It will not be possible to download.",
     "down": "This product is permanently offline; it will not be possible to download it.",
