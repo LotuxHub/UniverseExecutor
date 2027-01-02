@@ -1,0 +1,29 @@
+{
+  "windows": {
+    "UNC": "99%",
+    "debUNC": "100%",
+    "TT": "100%",
+    "sUNC": "100%",
+    "Myriad": "100%",
+    "Vulnerabilities": "100%",
+    "Undetected": "100%"
+  },
+  "android": {
+    "UNC": "96%",
+    "sUNC": "Not Tested",
+    "TT": "Not Tested",
+    "debUNC": "Not Tested",
+    "Myriad": "Not Tested",
+    "Vulnerability": "Not Tested",
+    "Undetected": "100%"
+  },
+  "ios": {
+    "UNC": "Not Released",
+    "sUNC": "Not Released",
+    "TT": "Not Released",
+    "debUNC": "Not Released",
+    "Myriad": "Not Released",
+    "Vulnerability": "Not Released",
+    "Undetected": "Not Released"
+  }
+}
