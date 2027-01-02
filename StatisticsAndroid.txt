@@ -1,6 +1,7 @@
 - **UNC:** 96%
 - **sUNC:** `Not Tested`
+- **TT:** `Not Tested`
 - **debUNC:** `Not Tested`
 - **Myriad:** `Not Tested`
 - **Vulnerability:** `Not Tested`
-- **Undetectable:** 100%
+- **Undetected:** 100%
